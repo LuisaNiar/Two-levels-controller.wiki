@@ -81,18 +81,6 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 
 ---
 
-## CODESYS
-
-*No aplica en esta implementación, ya que se utilizó ESP32 y Arduino Uno con programación en Arduino IDE. La lógica Ladder solo se abordó en simulaciones externas previas.*
-
----
-
-## OpenPLC
-
-*No se utilizó OpenPLC directamente. La automatización se logró con microcontroladores programados directamente, cumpliendo las funciones de adquisición, decisión y actuación.*
-
----
-
 ## Físico
 
 - El sistema fue montado en protoboard.
