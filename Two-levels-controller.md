@@ -288,9 +288,7 @@ El sistema desarrollado cumple con todos los requisitos técnicos establecidos. 
 
 ## Referencias
 
-* [1] Espressif Systems, “ESP32 Technical Reference Manual,” 2020. [https://www.espressif.com/en/support/download/technical-documents](https://www.espressif.com/en/support/download/technical-documents)
-* [2] Arduino, “Arduino Wire Library,” 2024. [https://www.arduino.cc/reference/en/language/functions/communication/wire/](https://www.arduino.cc/reference/en/language/functions/communication/wire/)
-* [3] MathWorks, “ThingSpeak Documentation,” 2024. [https://thingspeak.com/docs](https://thingspeak.com/docs)
-* [4] SparkFun, “LM35 Temperature Sensor Hookup Guide,” [https://learn.sparkfun.com/tutorials/lm35-temperature-sensor-hookup-guide](https://learn.sparkfun.com/tutorials/lm35-temperature-sensor-hookup-guide)
-* [5] GitHub, “ESP32 Arduino Core,” [https://github.com/espressif/arduino-esp32](https://github.com/espressif/arduino-esp32)
+* [1] Arduino, “Arduino Wire Library,” 2024. [https://www.arduino.cc/reference/en/language/functions/communication/wire/](https://www.arduino.cc/reference/en/language/functions/communication/wire/)
+* [2] MathWorks, “ThingSpeak Documentation,” 2024. [https://thingspeak.com/docs](https://thingspeak.com/docs)
+* [3] GitHub, “ESP32 Arduino Core,” [https://github.com/espressif/arduino-esp32](https://github.com/espressif/arduino-esp32)
 
