@@ -220,81 +220,9 @@ void sendToThingSpeak(float temperature) {
   http.end();
 }
 
+### Arduino Uno – Maestro I2C + Alerta LED
+
 ```cpp
-== Documentación del Código ==
-
-=== ESP32 – Esclavo I2C + Sensor + ThingSpeak ===
-
-<syntaxhighlight lang="cpp">
-#include <Wire.h>
-#include <WiFi.h>
-#include <HTTPClient.h>
-
-#define I2C_SLAVE_ADDR 0x08
-#define SENSOR_PIN 34
-
-const char* ssid = "FAMILIA NINO ARDILA_2.4GHz";
-const char* password = "#Luisa1128";
-String apiKey = "4BCFW5PPP3RJYZDZ";
-
-float lastTemperature = 0;
-unsigned long lastSendTime = 0;
-const unsigned long sendInterval = 30000;
-
-void setup() {
-  Serial.begin(115200); // Comunicación serial para depuración
-  Wire.begin((uint8_t)I2C_SLAVE_ADDR); // Iniciar como esclavo I2C
-  Wire.onRequest(onRequest); // Función de respuesta I2C
-
-  // Leer temperatura inicial para evitar valor 0
-  int raw = analogRead(SENSOR_PIN);
-  float voltage = raw * (3.3 / 4095.0);
-  lastTemperature = voltage * 100.0;
-
-  // Conectarse a la red WiFi
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\nWiFi conectado");
-}
-
-void loop() {
-  // Leer temperatura del LM35
-  int raw = analogRead(SENSOR_PIN);
-  float voltage = raw * (3.3 / 4095.0);
-  float temperature = voltage * 100.0;
-  lastTemperature = temperature;
-
-  // Enviar a ThingSpeak cada 30s
-  if (millis() - lastSendTime > sendInterval && WiFi.status() == WL_CONNECTED) {
-    sendToThingSpeak(temperature);
-    lastSendTime = millis();
-  }
-
-  delay(500);
-}
-
-// Enviar valor al maestro cuando lo solicite
-void onRequest() {
-  int tempInt = int(lastTemperature);
-  Wire.write(tempInt);
-}
-
-// Función para envío HTTP a ThingSpeak
-void sendToThingSpeak(float temperature) {
-  HTTPClient http;
-  String url = "http://api.thingspeak.com/update?api_key=" + apiKey + "&field1=" + String(temperature, 2);
-  http.begin(url);
-  http.GET();
-  http.end();
-}
-</syntaxhighlight>
-
-=== Arduino Uno – Maestro I2C + Alerta LED ===
-
-<syntaxhighlight lang="cpp">
 #include <Wire.h>
 
 #define I2C_SLAVE_ADDR 0x08
@@ -327,7 +255,7 @@ void loop() {
 
   delay(1000); // Esperar antes de nueva lectura
 }
-</syntaxhighlight>
+```
 
 == Análisis y Conclusiones ==
 
