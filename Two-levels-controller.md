@@ -119,13 +119,6 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 
 ---
 
-## Solución improvisada
-
-- Se utilizó el hotspot del celular como red temporal mientras se solucionaba el problema de la red WiFi.
-- Se descartaron librerías externas obsoletas al leer los PR cerrados del repositorio de ESP32 Arduino Core.
-
----
-
 ## Documentación del Código
 
 ### ESP32 – Esclavo I2C + Sensor + ThingSpeak
@@ -227,6 +220,7 @@ void sendToThingSpeak(float temperature) {
   http.end();
 }
 
+```cpp
 == Documentación del Código ==
 
 === ESP32 – Esclavo I2C + Sensor + ThingSpeak ===
