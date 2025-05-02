@@ -2,6 +2,52 @@
 
 Este proyecto implementa un sistema automático de control de temperatura distribuido en dos capas, aplicando principios de Automatización y Control de Procesos y cumpliendo con estándares de diseño de ingeniería. El objetivo es brindar una solución funcional, validada mediante simulación y prototipado, que permita detectar condiciones térmicas críticas y reportarlas local y remotamente.
 
+# Acta de Reunión y Evaluación de Roles
+
+**Proyecto:** Sistema IoT de Control de Temperatura – ESP32 + Arduino Uno  
+**Curso:** Automatización y Control de Procesos  
+**Fecha:** 1 de mayo de 2025  
+**Lugar:** Universidad de La Sabana – Laboratorio de Ingeniería  
+**Objetivo:** Validar el cumplimiento de roles asignados y evaluar el desempeño del equipo de trabajo
+
+---
+
+## Participantes
+
+| Nombre                         | Código       | Rol asignado                                      |
+|--------------------------------|--------------|---------------------------------------------------|
+| Luisa Fernanda Niño Ardila     | 0000242467   | Documentación técnica y arquitectura del sistema  |
+| David Galeano Mendez           | 0000243193   | Programación del ESP32 y validación del prototipo |
+
+---
+
+## Actividades realizadas por integrante
+
+### Luisa Fernanda Niño Ardila
+- Programó el ESP32 con lectura del LM35, conexión WiFi, ThingSpeak e I2C.
+- Realizó pruebas de funcionamiento del prototipo completo (sensor + LED + red).
+- Redactó la wiki técnica y organizó el contenido según la rúbrica.
+- Documentó el diseño del sistema incluyendo arquitectura hardware/software.
+
+### David Galeano Mendez
+- Validó la comunicación ESP32 ↔ Arduino Uno vía I2C.
+- Solucionó errores de conectividad y depuración en tiempo real.
+- Coordinó el repositorio, aportando orden y estructura en Git.
+- Apoyó en la generación de diagramas y comunicación escrita del proyecto.
+
+---
+
+## Evaluación de cumplimiento de roles
+
+| Criterio                                             | Luisa Fernanda Niño | David Galeano Mendez |
+|------------------------------------------------------|----------------------|-----------------------|
+| Cumplimiento de tareas asignadas                    | ✅                   | ✅                    |
+| Calidad técnica del aporte                          | ✅                   | ✅                    |
+| Trabajo colaborativo y comunicación efectiva        | ✅                   | ✅                    |
+| Apoyo en documentación, pruebas y solución de errores| ✅                   | ✅                    |
+
+---
+
 ### Arquitectura del sistema
 
 - **Capa 1: Captura y transmisión de datos**
