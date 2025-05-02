@@ -283,7 +283,7 @@ void loop() {
 * Importancia de validar tanto en simulación como en prototipo real.
 * Solución de problemas de conectividad y depuración en tiempo real.
 
-### Conclusión general
+### Conclusión
 El sistema desarrollado cumple con todos los requisitos técnicos establecidos. Se validó tanto en simulación como en hardware, integrando múltiples tecnologías y demostrando una solución efectiva, económica y confiable para monitoreo y alerta térmica distribuida.
 
 ## Referencias
