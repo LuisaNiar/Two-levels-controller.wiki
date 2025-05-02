@@ -50,74 +50,52 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 ## Requisitos y Materiales
 
 ### Requisitos del sistema
+
 - Adquisición y monitoreo continuo de temperatura.
 - Comunicación I2C entre dispositivos.
 - Activación local de actuador si se supera el umbral.
 - Publicación periódica en plataforma IoT (ThingSpeak).
 
 ### Materiales utilizados
-- 1 x ESP32 DevKit V1
-- 1 x Arduino Uno
-- 1 x Sensor LM35
-- 1 x LED + resistencia de 220 Ω
-- Jumpers y cables Dupont
-- Acceso a red WiFi 2.4 GHz
+
+- 1 x ESP32 DevKit V1  
+- 1 x Arduino Uno  
+- 1 x Sensor LM35  
+- 1 x LED + resistencia de 220 Ω  
+- Jumpers y cables Dupont  
+- Acceso a red WiFi 2.4 GHz  
 - Cuenta en ThingSpeak
 
 ---
 
 ## Procedimiento
 
-1. **Simulación inicial en Tinkercad** del comportamiento del sensor LM35 + LED con lógica básica.
-2. **Programación del ESP32** para:
+1. Simulación inicial en Tinkercad del comportamiento del sensor LM35 + LED con lógica básica.
+2. Programación del ESP32 para:
    - Lectura del LM35 (GPIO34)
    - Envío de datos a ThingSpeak
    - Respuesta como esclavo I2C
-3. **Programación del Arduino Uno** como maestro I2C:
+3. Programación del Arduino Uno como maestro I2C:
    - Solicita datos al ESP32
-   - Activa el LED si `temp > 30 °C`
-4. **Integración de hardware** entre ESP32 y Arduino Uno con GND común y conexiones SDA/SCL.
-5. **Validación del prototipo** mediante mediciones reales y revisión en el monitor serial y en ThingSpeak.
-
----
-
-## Físico
-
-- El sistema fue montado en protoboard.
-- El LM35 se conectó al ESP32 (VCC, GND, GPIO34).
-- El ESP32 se alimentó por USB y envió datos por WiFi y por I2C.
-- El Arduino Uno, también alimentado por USB, recibió los datos y activó el LED (pin 2).
-- El GND del ESP32 y el Uno se conectaron para permitir comunicación I2C correcta.
+   - Activa el LED si la temperatura supera los 30 °C
+4. Integración de hardware entre ESP32 y Arduino Uno con GND común y conexiones SDA/SCL.
+5. Validación del prototipo mediante mediciones reales y revisión en el monitor serial y en ThingSpeak.
 
 ---
 
 ## Prototipado
 
 ### En Tinkercad:
+
 - Se simuló el sistema con Arduino Uno + LM35 + LED.
 - Se usó una resistencia variable para emular la temperatura.
 - Se validó el encendido del LED cuando se superaban los 30 °C.
 
 ### En hardware real:
+
 - El ESP32 leyó datos reales del LM35 y los envió por I2C al Uno.
 - El Uno actuó sobre el LED con base en esos datos.
 - ThingSpeak recibió correctamente los datos cada 30 segundos.
-
----
-
-## Problemas de conexión
-
-- El ESP32 no se conectaba inicialmente a la red WiFi por usar una red de 5 GHz.
-- La lectura del sensor LM35 se registraba como 0 al inicio.
-- Hubo conflictos por no compartir GND entre los dos dispositivos.
-
----
-
-## Solución improvisada
-
-- Se cambió a la red WiFi de 2.4 GHz: `FAMILIA NINO ARDILA_2.4GHz`.
-- Se forzó una lectura del LM35 en el `setup()` para evitar que `lastTemperature` comenzara en 0.
-- Se unió el GND del ESP32 y el Arduino Uno para estabilizar la comunicación I2C.
 
 ---
 
@@ -132,22 +110,82 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 
 ---
 
-## Análisis y Conclusiones
+## Problemas de conexión
 
-### Aspectos positivos
-- Comunicación I2C estable.
-- Visualización en la nube mediante ThingSpeak.
-- Fácil de replicar con materiales de bajo costo.
+- **WiFi incompatible:** inicialmente el ESP32 intentó conectarse a una red de 5 GHz, lo cual no es soportado. Se cambió a la red `FAMILIA NINO ARDILA_2.4GHz`.
+- **Lectura en 0 del sensor LM35:** se solucionó haciendo una lectura inicial en el `setup()` y usando una variable persistente (`lastTemperature`).
+- **Fallo de comunicación I2C:** inicialmente se intentó usar la librería `esp32_i2c_slave.h`, pero esta generaba errores de compilación. Tras revisar la documentación oficial, descubrimos que desde octubre de 2021 el soporte para esclavo I2C ya está incluido nativamente en el core de ESP32 con `Wire.h` ([5]).
+- **GND no compartido entre Uno y ESP32:** esto impedía la comunicación I2C; se solucionó conectando los GND de ambos dispositivos.
 
-### Desafíos enfrentados
-- Compatibilidad con redes WiFi 2.4 GHz.
-- Sincronización entre lectura, transmisión y respuesta.
-- Calibración del LM35 frente a condiciones ambientales.
+---
 
-### Aprendizajes clave
-- Integración de sensores, microcontroladores y servicios en la nube.
-- Importancia de validar tanto en simulación como en prototipo real.
-- Solución de problemas de conectividad y depuración en tiempo real.
+## Solución improvisada
 
-### Conclusión
-El sistema desarrollado cumple con todos los requisitos técnicos establecidos. Se validó tanto en simulación como en hardware, integrando múltiples tecnologías y demostrando una solución efectiva, económica y confiable para monitoreo y alerta térmica distribuida. El trabajo colaborativo, el uso de herramientas de simulación y la documentación detallada permitieron una ejecución exitosa del proyecto.
+- Se utilizó el hotspot del celular como red temporal mientras se solucionaba el problema de la red WiFi.
+- Se descartaron librerías externas obsoletas al leer los PR cerrados del repositorio de ESP32 Arduino Core.
+
+---
+
+## Documentación del Código
+
+### ESP32 – Esclavo I2C + Sensor + ThingSpeak
+
+```cpp
+#include <Wire.h>
+#include <WiFi.h>
+#include <HTTPClient.h>
+
+#define I2C_SLAVE_ADDR 0x08
+#define SENSOR_PIN 34
+
+const char* ssid = "FAMILIA NINO ARDILA_2.4GHz";
+const char* password = "#Luisa1128";
+String apiKey = "4BCFW5PPP3RJYZDZ";
+
+float lastTemperature = 0;
+unsigned long lastSendTime = 0;
+const unsigned long sendInterval = 30000;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin((uint8_t)I2C_SLAVE_ADDR);
+  Wire.onRequest(onRequest);
+
+  int raw = analogRead(SENSOR_PIN);
+  float voltage = raw * (3.3 / 4095.0);
+  lastTemperature = voltage * 100.0;
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nWiFi conectado");
+}
+
+void loop() {
+  int raw = analogRead(SENSOR_PIN);
+  float voltage = raw * (3.3 / 4095.0);
+  float temperature = voltage * 100.0;
+  lastTemperature = temperature;
+
+  if (millis() - lastSendTime > sendInterval && WiFi.status() == WL_CONNECTED) {
+    sendToThingSpeak(temperature);
+    lastSendTime = millis();
+  }
+
+  delay(500);
+}
+
+void onRequest() {
+  int tempInt = int(lastTemperature);
+  Wire.write(tempInt);
+}
+
+void sendToThingSpeak(float temperature) {
+  HTTPClient http;
+  String url = "http://api.thingspeak.com/update?api_key=" + apiKey + "&field1=" + String(temperature, 2);
+  http.begin(url);
+  http.GET();
+  http.end();
+}
