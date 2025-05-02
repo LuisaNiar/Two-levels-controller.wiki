@@ -219,6 +219,7 @@ void sendToThingSpeak(float temperature) {
 
   http.end();
 }
+```
 
 ### Arduino Uno – Maestro I2C + Alerta LED
 
@@ -257,27 +258,27 @@ void loop() {
 }
 ```
 
-== Análisis y Conclusiones ==
+## Análisis y Conclusiones
 
-=== Aspectos positivos ===
+### Aspectos positivos
 * Comunicación I2C estable.
 * Visualización en la nube mediante ThingSpeak.
 * Fácil de replicar con materiales de bajo costo.
 
-=== Desafíos enfrentados ===
+### Desafíos enfrentados
 * Compatibilidad con redes WiFi 2.4 GHz.
 * Sincronización entre lectura, transmisión y respuesta.
 * Calibración del LM35 frente a condiciones ambientales.
 
-=== Aprendizajes clave ===
+### Aprendizajes clave
 * Integración de sensores, microcontroladores y servicios en la nube.
 * Importancia de validar tanto en simulación como en prototipo real.
 * Solución de problemas de conectividad y depuración en tiempo real.
 
-=== Conclusión general ===
+### Conclusión general
 El sistema desarrollado cumple con todos los requisitos técnicos establecidos. Se validó tanto en simulación como en hardware, integrando múltiples tecnologías y demostrando una solución efectiva, económica y confiable para monitoreo y alerta térmica distribuida.
 
-== Referencias ==
+## Referencias
 
 * [1] Espressif Systems, “ESP32 Technical Reference Manual,” 2020. [https://www.espressif.com/en/support/download/technical-documents](https://www.espressif.com/en/support/download/technical-documents)
 * [2] Arduino, “Arduino Wire Library,” 2024. [https://www.arduino.cc/reference/en/language/functions/communication/wire/](https://www.arduino.cc/reference/en/language/functions/communication/wire/)
