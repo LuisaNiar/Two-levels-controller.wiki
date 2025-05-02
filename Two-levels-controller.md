@@ -1,7 +1,3 @@
-## Descripción Técnica del Proyecto
-
-Este proyecto implementa un sistema automático de control de temperatura distribuido en dos capas, aplicando principios de Automatización y Control de Procesos y cumpliendo con estándares de diseño de ingeniería. El objetivo es brindar una solución funcional, validada mediante simulación y prototipado, que permita detectar condiciones térmicas críticas y reportarlas local y remotamente.
-
 # Acta de Reunión y Evaluación de Roles
 
 **Proyecto:** Sistema IoT de Control de Temperatura – ESP32 + Arduino Uno  
@@ -16,8 +12,8 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 
 | Nombre                         | Código       | Rol asignado                                      |
 |--------------------------------|--------------|---------------------------------------------------|
-| Luisa Fernanda Niño Ardila     | 0000242467   | Documentación técnica y arquitectura del sistema  |
-| David Galeano Mendez           | 0000243193   | Programación del ESP32 y validación del prototipo |
+| Luisa Fernanda Niño Ardila     | 0000242467   | Programación y Validación de Prototipo  |
+| David Galeano Mendez           | 0000243193   | Prototipado y Documentación Técnica |
 
 ---
 
@@ -47,6 +43,10 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 | Apoyo en documentación, pruebas y solución de errores| ✅                   | ✅                    |
 
 ---
+
+## Descripción Técnica del Proyecto
+
+Este proyecto implementa un sistema automático de control de temperatura distribuido en dos capas, aplicando principios de Automatización y Control de Procesos y cumpliendo con estándares de diseño de ingeniería. El objetivo es brindar una solución funcional, validada mediante simulación y prototipado, que permita detectar condiciones térmicas críticas y reportarlas local y remotamente.
 
 ### Arquitectura del sistema
 
