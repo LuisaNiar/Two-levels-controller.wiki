@@ -90,12 +90,16 @@ Este proyecto implementa un sistema automático de control de temperatura distri
 - Se simuló el sistema con Arduino Uno + LM35 + LED.
 - Se usó una resistencia variable para emular la temperatura.
 - Se validó el encendido del LED cuando se superaban los 30 °C.
+![image](https://github.com/user-attachments/assets/4ee0c218-c6ee-423f-bb5f-2297f3049342)
+![image](https://github.com/user-attachments/assets/24183808-e744-45cd-87ce-10d7c188e87a)
 
 ### En hardware real:
 
 - El ESP32 leyó datos reales del LM35 y los envió por I2C al Uno.
 - El Uno actuó sobre el LED con base en esos datos.
 - ThingSpeak recibió correctamente los datos cada 30 segundos.
+![image](https://github.com/user-attachments/assets/07c81d78-61b5-42b1-9593-6e2148335b05)
+
 
 ---
 
